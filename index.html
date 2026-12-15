@@ -63,7 +63,7 @@ const days=[
    {label:'Hacerlo para encajar',delta:0,result:'Preferiste no quedar por fuera. Puede que nadie más lo sepa, pero tú sí sabes qué decisión tomaste.',kind:'presión'}]}
  ]}
 ];
-const sceneFiles=['assets/lunes-ciudad.webp','assets/martes-universidad.webp','assets/miercoles-barrio.webp','assets/jueves-transporte.webp','assets/viernes-casa.webp','assets/sabado-parque.webp'];
+const sceneFiles=['assets/lunes-ciudad.gif','assets/martes-universidad.gif','assets/miercoles-barrio.gif','assets/jueves-transporte.gif','assets/viernes-casa.gif','assets/sabado-parque.gif'];
 const sceneImages=sceneFiles.map(src=>{const img=new Image();img.src=src;return img});
 let firstHelpPenalty=null;
 let running=false,elapsed=0,timeLeft=30,hits=0,last=0,spawn=0,clockSpawn=0,obstacles=[],clocks=[],particles=[],branch=null,decisionIndex=0,dayIndex=0,worldDistance=0,targetDistance=9400,daySpeed=330,helped=null,dayResults=[],decisionLog=[],player={x:145,y:ground-128,w:100,h:128,vy:0,onGround:true,duck:false,inv:0};
