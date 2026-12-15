@@ -14,55 +14,135 @@ const canvas=document.getElementById('game'),ctx=canvas.getContext('2d');const W
 const runnerImg=document.getElementById('runner');
 const $=id=>document.getElementById(id);
 const days=[
- {name:'LUNES · CAMINO AL TRABAJO',scene:'el trabajo',intro:'Lunes, 7:40 a. m. Vas camino al trabajo y ya llevas varios días llegando tarde. Hoy tu jefe te advirtió que no puede volver a pasar. Te quedan 30 segundos para llegar. ¡Apresúrate! Pero no sabes qué te encontrarás en el camino.',reflection:'La compasión no siempre llega en el momento cómodo. Y estar ocupado no elimina la importancia de estar presente para alguien.',reflectionOutcomes:["Hoy elegiste detenerte y también estar presente para tu amigo. Aunque el día te exigía rapidez, tus acciones mostraron que las personas no son obstáculos en el camino.","En la primera situación te detuviste a ayudar, pero después dejaste el mensaje para más tarde. Una buena acción no reemplaza la atención que también necesitan quienes están cerca de ti.","Esta vez no pudiste detenerte por quien lo necesitaba, pero sí hiciste espacio para escuchar a tu amigo. Todavía puedes preguntarte a quién más podrías atender en medio de tus ocupaciones.","Las dos oportunidades pasaron de largo. No significa que no puedas cambiar; significa que hoy tienes algo concreto que revisar: ¿qué lugar ocupan los demás cuando tus planes tienen prisa?"],verse:"Hebreos 13:16 — No olvides hacer el bien y compartir con los demás.",situations:[
+ {name:'LUNES · CAMINO AL TRABAJO',scene:'el trabajo',intro:'Lunes, 7:40 a. m. Vas camino al trabajo y ya llevas varios días llegando tarde. Hoy tu jefe te advirtió que no puede volver a pasar. Te quedan 30 segundos para llegar. ¡Apresúrate! Pero no sabes qué te encontrarás en el camino.',reflection:'La compasión no siempre llega en el momento cómodo. Y estar ocupado no elimina la importancia de estar presente para alguien.',situations:[
   {title:'Alguien necesita ayuda',text:'Vas camino al trabajo. A una persona se le caen sus pertenencias en plena calle. Miras la hora: vas justo.',options:[
-   {label:'Detenerte y ayudar',delta:-5,result:'Te detuviste. Perdiste unos segundos, pero alguien recibió ayuda cuando la necesitaba.',kind:'presencia',aligned:true},
-   {label:'Seguir; vas tarde',delta:-2,result:'Seguiste tu camino. Quizá tenías una razón válida para hacerlo, pero esa persona tuvo que resolverlo sola.',kind:'prioridad',aligned:false}]},
+   {label:'Detenerte y ayudar',delta:-5,result:'Te detuviste. Perdiste unos segundos, pero alguien recibió ayuda cuando la necesitaba.',kind:'presencia',reflects:true},
+   {label:'Seguir; vas tarde',delta:0,result:'Seguiste tu camino. Quizá tenías una razón válida para hacerlo, pero esa persona tuvo que resolverlo sola.',kind:'prioridad',reflects:false}]},
   {title:'Un mensaje pendiente',text:'Un amigo que últimamente no la ha pasado bien te escribe: «¿Tienes un momento?». Estás ocupado y responder implica detenerte.',options:[
-   {label:'Responder y escuchar',delta:-3,result:'Le hiciste saber que no está solo. No tienes que resolverle la vida a alguien para acompañarlo.',kind:'presencia',aligned:true},
-   {label:'Dejarlo para después',delta:-2,result:'Continuaste con lo que estabas haciendo. Tal vez luego puedas responder; la pregunta es si ese después llegará.',kind:'prioridad',aligned:false}]}
+   {label:'Responder y escuchar',delta:-3,result:'Le hiciste saber que no está solo. No tienes que resolverle la vida a alguien para acompañarlo.',kind:'presencia',reflects:true},
+   {label:'Dejarlo para después',delta:0,result:'Continuaste con lo que estabas haciendo. Tal vez luego puedas responder; la pregunta es si ese después llegará.',kind:'prioridad',reflects:false}]}
  ]},
- {name:'MARTES · EN LA UNIVERSIDAD',scene:'la universidad',intro:'Martes, 8:00 a. m. Tienes una entrega importante en la universidad y vas con el tiempo justo. No puedes distraerte: necesitas llegar y terminar lo tuyo. Aun así, el día traerá situaciones que no estaban en tus planes.',reflection:'La integridad se nota especialmente cuando podrías obtener una ventaja y nadie parece estar mirando.',reflectionOutcomes:["Hoy fuiste solidario con tu compañero y transparente con el mérito del trabajo. Elegiste avanzar sin aprovecharte de la necesidad o el esfuerzo de otros.","Explicaste la actividad a tu compañero, pero aceptaste un reconocimiento que no te correspondía. La ayuda también necesita ir acompañada de honestidad.","No pudiste detenerte a explicar la actividad, pero sí reconociste el trabajo de quien lo hizo. Poner límites no te impide actuar con justicia.","Hoy priorizaste tus pendientes y dejaste pasar la oportunidad de aclarar el mérito. No se trata de juzgarte, sino de pensar qué harías si pudieras volver a ese momento."],verse:"Proverbios 12:22 — Los labios mentirosos son abominación a Jehová; los que hacen verdad son su contentamiento.",situations:[
+ {name:'MARTES · EN LA UNIVERSIDAD',scene:'la universidad',intro:'Martes, 8:00 a. m. Tienes una entrega importante en la universidad y vas con el tiempo justo. No puedes distraerte: necesitas llegar y terminar lo tuyo. Aun así, el día traerá situaciones que no estaban en tus planes.',reflection:'La integridad se nota especialmente cuando podrías obtener una ventaja y nadie parece estar mirando.',situations:[
   {title:'Un compañero está perdido',text:'Un compañero no entiende una actividad y te pide que le expliques. Tú también tienes entregas pendientes.',options:[
-   {label:'Explicarle un momento',delta:-4,result:'Compartiste lo que sabes. Ayudar no significa hacerle el trabajo, sino darle una oportunidad para avanzar.',kind:'presencia',aligned:true},
-   {label:'Decirle que ahora no puedes',delta:0,result:'Fuiste honesto con tu límite y seguiste con tus pendientes. No siempre puedes detenerte, pero puedes tratar a la otra persona con respeto.',kind:'limite',aligned:true}]},
-  {title:'Un reconocimiento que no te corresponde',text:'En el trabajo grupal, el profesor felicita al equipo por una parte que realizó principalmente otro compañero. Nadie aclara quién hizo ese trabajo y podrías dejar que todos crean que fue tu aporte.',options:[
-   {label:'Reconocer el aporte de tu compañero',delta:-2,result:'Aclaraste quién hizo ese trabajo. Renunciaste a recibir un mérito que no era completamente tuyo y elegiste ser justo.',kind:'integridad',aligned:true},
-   {label:'Aceptar el mérito sin aclararlo',delta:0,result:'Dejaste que el reconocimiento también cayera sobre ti. Nadie te corrigió, pero sabes que no fuiste transparente.',kind:'integridad',aligned:false}]}
+   {label:'Explicarle un momento',delta:-4,result:'Compartiste lo que sabes. Ayudar no significa hacerle el trabajo, sino darle una oportunidad para avanzar.',kind:'presencia',reflects:true},
+   {label:'Decirle que no puedes',delta:0,result:'Fuiste honesto con tu límite y seguiste con tus pendientes. También importa cómo y cuándo vuelves a tender la mano.',kind:'limite',reflects:false}]},
+  {title:'Un reconocimiento que no te corresponde',text:'El profesor felicita al equipo por un trabajo que realizó principalmente otro compañero. Tú sabes que el reconocimiento no refleja lo que pasó. ¿Qué haces?',options:[
+   {label:'Reconocer el aporte de tu compañero',delta:-2,result:'Aclaraste quién hizo ese trabajo, aunque parte del reconocimiento pudiera dejar de ser tuyo. La honestidad también se demuestra cuando podrías beneficiarte de una confusión.',kind:'integridad',reflects:true},
+   {label:'Aceptar el reconocimiento sin aclararlo',delta:0,result:'Dejaste que el profesor creyera que el mérito fue compartido por igual. Nadie te cuestionó, pero sabes que pudiste contar la verdad.',kind:'integridad',reflects:false}]}
  ]},
- {name:'MIÉRCOLES · EN EL BARRIO',scene:'el barrio',intro:'Miércoles, 5:30 p. m. Por fin sales de tus pendientes y atraviesas el barrio rumbo a casa. Quieres llegar rápido y descansar, pero en el camino te cruzarás con personas que también están viviendo sus propios días difíciles.',reflection:'No todo lo que hiere ocurre de frente. A veces también decidimos qué hacer cuando alguien no está presente para defenderse.',reflectionOutcomes:["Hoy ayudaste a tu vecino y pusiste un límite a la burla. Tus decisiones mostraron cuidado tanto en lo que haces como en lo que permites con tus palabras.","Ayudaste a tu vecino, pero dejaste que la burla continuara. A veces somos atentos en lo visible y nos cuesta actuar cuando hacerlo puede incomodar al grupo.","No pudiste ayudar a tu vecino, pero sí pediste que cambiaran de tema. Una oportunidad puede pasar, pero todavía puedes elegir no participar en algo que lastima a otra persona.","Hoy pasaste de largo y tampoco pusiste un límite a la burla. Pregúntate si la comodidad de no involucrarte está pesando más que el bienestar de los demás."],verse:"Efesios 4:29 — Que ninguna palabra corrompida salga de vuestra boca, sino la que sea buena para edificación.",situations:[
+ {name:'MIÉRCOLES · EN EL BARRIO',scene:'el barrio',intro:'Miércoles, 5:30 p. m. Por fin sales de tus pendientes y atraviesas el barrio rumbo a casa. Quieres llegar rápido y descansar, pero en el camino te cruzarás con personas que también están viviendo sus propios días difíciles.',reflection:'No todo lo que hiere ocurre de frente. A veces también decidimos qué hacer cuando alguien no está presente para defenderse.',situations:[
   {title:'Un vecino necesita una mano',text:'Ves a tu vecino cargando varias bolsas y batallando para abrir la puerta. No parece haber nadie más cerca.',options:[
-   {label:'Acercarte a ayudar',delta:-4,result:'Le diste una mano sin que tuviera que pedirla. Un gesto sencillo puede cambiarle el momento a alguien.',kind:'presencia',aligned:true},
-   {label:'Continuar tu camino',delta:-2,result:'Pasaste de largo. No era una obligación, pero sí una oportunidad de hacer más liviano el día de otra persona.',kind:'prioridad',aligned:false}]},
-  {title:'Una burla en el grupo',text:'Mientras conversan, varios empiezan a burlarse de alguien que no está presente. Las bromas suben de tono y el grupo espera tu reacción.',options:[
-   {label:'Pedir que cambien de tema',delta:-2,result:'No convertiste la situación en una pelea, pero dejaste claro que no querías participar en una burla a costa de alguien.',kind:'valentía',aligned:true},
-   {label:'Dejar que sigan burlándose',delta:0,result:'No hiciste los comentarios, pero preferiste no intervenir para evitar incomodidad. La burla continuó y tu silencio no puso ningún límite.',kind:'silencio',aligned:false}]}
+   {label:'Acercarte a ayudar',delta:-4,result:'Le diste una mano sin que tuviera que pedirla. Un gesto sencillo puede cambiarle el momento a alguien.',kind:'presencia',reflects:true},
+   {label:'Continuar tu camino',delta:0,result:'Pasaste de largo. No era una obligación, pero sí una oportunidad de hacer más liviano el día de otra persona.',kind:'prioridad',reflects:false}]},
+  {title:'Cuando se burlan de alguien',text:'Estás con un grupo de conocidos y empiezan a hacer comentarios hirientes sobre una persona que no está presente. Se ríen y esperan que tú también participes. ¿Cómo reaccionas?',options:[
+   {label:'Pedir que cambien de tema',delta:-2,result:'No te sumaste a la burla y expresaste que no te parecía bien. Puede que el grupo no cambie de opinión, pero decidiste no alimentar esos comentarios.',kind:'valentía',reflects:true},
+   {label:'Reírte para seguir la corriente',delta:0,result:'Te reíste para no quedar por fuera. Aunque la persona no estaba presente, tus palabras también contribuyeron a la manera en que el grupo la trató.',kind:'silencio',reflects:false}]}
  ]},
- {name:'JUEVES · EN EL TRANSPORTE',scene:'el transporte',intro:'Jueves, hora pico. El transporte va lleno, llevas un día pesado y solo quieres llegar a casa. Consigues un lugar y piensas que por fin podrás descansar. Pero el trayecto todavía no termina.',reflection:'La manera de reaccionar cuando estamos cansados también habla de lo que llevamos dentro.',reflectionOutcomes:["Hoy cediste tu puesto y controlaste tu respuesta ante la grosería. Mostraste consideración sin dejar que el cansancio decidiera por ti.","Cediste tu puesto, pero respondiste con la misma agresividad. La consideración hacia otros también se refleja en la manera en que reaccionas cuando te tratan mal.","Conservaste tu puesto, pero elegiste responder con dominio propio. No todas las situaciones se resuelven igual; puedes revisar cuándo cuidar tu comodidad y cuándo ceder espacio.","Hoy elegiste conservar tu comodidad y devolver la agresividad. El cansancio explica parte de lo que sentimos, pero no tiene que decidir cómo tratamos a los demás."],verse:"Proverbios 15:1 — La blanda respuesta quita la ira; mas la palabra áspera hace subir el furor.",situations:[
+ {name:'JUEVES · EN EL TRANSPORTE',scene:'el transporte',intro:'Jueves, hora pico. El transporte va lleno, llevas un día pesado y solo quieres llegar a casa. Consigues un lugar y piensas que por fin podrás descansar. Pero el trayecto todavía no termina.',reflection:'La manera de reaccionar cuando estamos cansados también habla de lo que llevamos dentro.',situations:[
   {title:'Un puesto en el transporte',text:'Una persona mayor sube y no encuentra dónde sentarse. Tú llevas rato esperando y conseguiste un puesto.',options:[
-   {label:'Ceder tu puesto',delta:-2,result:'Renunciaste a tu comodidad para considerar a alguien más. No fue un gran espectáculo; fue una decisión cotidiana.',kind:'servicio',aligned:true},
-   {label:'Quedarte sentado',delta:-2,result:'Decidiste conservar tu puesto. Quizá estabas cansado; aun así, la necesidad de la otra persona quedó frente a ti.',kind:'comodidad',aligned:false}]},
+   {label:'Ceder tu puesto',delta:-2,result:'Renunciaste a tu comodidad para considerar a alguien más. No fue un gran espectáculo; fue una decisión cotidiana.',kind:'servicio',reflects:true},
+   {label:'Quedarte sentado',delta:0,result:'Decidiste conservar tu puesto. Quizá estabas cansado; aun así, la necesidad de la otra persona quedó frente a ti.',kind:'comodidad',reflects:false}]},
   {title:'Una respuesta grosera',text:'Alguien te golpea accidentalmente al pasar y, cuando le dices algo, te responde de mala manera. Has tenido un día difícil.',options:[
-   {label:'Controlar tu reacción',delta:-2,result:'No devolviste la misma agresividad. No significa permitir faltas de respeto, sino elegir cómo responder.',kind:'dominio propio',aligned:true},
-   {label:'Responder de la misma forma',delta:-2,result:'Dejaste que el enojo dirigiera la respuesta. Quizá sentiste que te defendías, pero la tensión creció.',kind:'reacción',aligned:false}]}
+   {label:'Controlar tu reacción',delta:-2,result:'No devolviste la misma agresividad. No significa permitir faltas de respeto, sino elegir cómo responder.',kind:'dominio propio',reflects:true},
+   {label:'Responder de la misma forma',delta:0,result:'Dejaste que el enojo dirigiera la respuesta. Quizá sentiste que te defendías, pero la tensión creció.',kind:'reacción',reflects:false}]}
  ]},
- {name:'VIERNES · EN CASA',scene:'casa',intro:'Viernes por la noche. Llegas a casa después de una semana agotadora. Tienes mensajes por responder, cosas pendientes y ganas de desconectarte. Justo entonces, alguien de tu familia necesita algo de ti.',reflection:'Las personas más cercanas también necesitan atención. La familiaridad no debería hacernos dar por sentado que siempre estarán ahí.',reflectionOutcomes:["Hoy escuchaste a tu familiar y diste el primer paso para disculparte. Tu fe también se expresa en la atención y la humildad que practicas en casa.","Dejaste el celular para escuchar, pero esperaste que la otra persona se acercara primero para resolver el conflicto. Escuchar es importante; también lo es reconocer tu parte.","Pediste un momento para hablar después y te disculpaste por tu parte. Cumplir ese compromiso y buscar reconciliación también son formas de cuidar a tu familia.","Hoy dejaste para después la conversación y también la disculpa. No tienes que resolverlo todo de inmediato, pero sí puedes decidir cuándo vas a dar el primer paso."],verse:"Efesios 4:32 — Antes sed benignos unos con otros, misericordiosos, perdonándoos unos a otros.",situations:[
+ {name:'VIERNES · EN CASA',scene:'casa',intro:'Viernes por la noche. Llegas a casa después de una semana agotadora. Tienes mensajes por responder, cosas pendientes y ganas de desconectarte. Justo entonces, alguien de tu familia necesita algo de ti.',reflection:'Las personas más cercanas también necesitan atención. La familiaridad no debería hacernos dar por sentado que siempre estarán ahí.',situations:[
   {title:'Alguien quiere contarte algo',text:'Un familiar quiere hablarte de algo importante. Estás mirando el celular y tienes otras cosas en mente.',options:[
-   {label:'Dejar el celular y escuchar',delta:-3,result:'Le regalaste atención completa. Escuchar también es una forma concreta de amar.',kind:'presencia',aligned:true},
-   {label:'Acordar hablar después',delta:0,result:'Le pediste que esperara y te comprometiste a buscar un momento para escucharle. Ahora tendrás que cumplirlo.',kind:'prioridad',aligned:true}]},
+   {label:'Dejar el celular y escuchar',delta:-3,result:'Le regalaste atención completa. Escuchar también es una forma concreta de amar.',kind:'presencia',reflects:true},
+   {label:'Pedirle que espere',delta:0,result:'Le pediste que esperara porque estabas ocupado. La clave será si realmente buscas ese momento después.',kind:'prioridad',reflects:false}]},
   {title:'Una disculpa pendiente',text:'Discutiste con alguien de tu familia. Sabes que tuviste parte de la culpa, pero te cuesta dar el primer paso.',options:[
-   {label:'Reconocer tu parte y disculparte',delta:-2,result:'Diste un paso hacia la reconciliación sin justificarte. Pedir perdón no borra todo, pero abre una puerta.',kind:'humildad',aligned:true},
-   {label:'Esperar a que se acerque',delta:-2,result:'Preferiste esperar. Tal vez la otra persona también tenga algo que reconocer, pero sigues teniendo pendiente tu parte.',kind:'orgullo',aligned:false}]}
+   {label:'Reconocer tu parte y disculparte',delta:-2,result:'Diste un paso hacia la reconciliación sin justificarte. Pedir perdón no borra todo, pero abre una puerta.',kind:'humildad',reflects:true},
+   {label:'Esperar a que se acerque',delta:0,result:'Preferiste esperar. Tal vez la otra persona también tenga algo que reconocer, pero sigues teniendo pendiente tu parte.',kind:'orgullo',reflects:false}]}
  ]},
- {name:'SÁBADO · CON TUS AMIGOS',scene:'tus amigos',intro:'Sábado. Has quedado de encontrarte con tus amigos. No hay trabajo, universidad ni personas de la iglesia alrededor. Es un día para relajarte y ser tú mismo. ¿Tus convicciones también te acompañan cuando nadie te está mirando?',reflection:'La coherencia no se demuestra solo cuando otros creyentes están cerca. También se ve en lo que eliges cuando nadie de tu iglesia te está mirando.',reflectionOutcomes:["Hoy incluiste a quien estaba solo y mantuviste tus convicciones frente a tus amigos. Tu manera de vivir no dependió de quién estuviera mirando.","Te acercaste a quien estaba solo, pero cediste ante la presión de tus amigos. Es posible mostrar amabilidad en un momento y aun así necesitar firmeza en otro.","No notaste o no te acercaste a quien estaba solo, pero mantuviste tus convicciones. La coherencia también puede crecer cuando empiezas a mirar a quienes suelen quedar por fuera.","Hoy preferiste quedarte con tu grupo y hacer lo que los demás proponían. Vale la pena preguntarte si estás dejando que la necesidad de encajar decida por ti."],verse:"Romanos 12:2 — No os conforméis a este siglo, sino transformaos por medio de la renovación de vuestro entendimiento.",situations:[
+ {name:'SÁBADO · CON TUS AMIGOS',scene:'tus amigos',intro:'Sábado. Has quedado de encontrarte con tus amigos. No hay trabajo, universidad ni personas de la iglesia alrededor. Es un día para relajarte y ser tú mismo. ¿Tus convicciones también te acompañan cuando nadie te está mirando?',reflection:'La coherencia no se demuestra solo cuando otros creyentes están cerca. También se ve en lo que eliges cuando nadie de tu iglesia te está mirando.',situations:[
   {title:'Alguien está solo',text:'En una reunión notas que alguien está apartado mientras todos conversan en sus grupos. No conoces mucho a esa persona.',options:[
-   {label:'Acercarte e incluirle',delta:-2,result:'Tomaste la iniciativa de acercarte. Quizá una conversación sencilla hizo que esa persona se sintiera bienvenida.',kind:'inclusión',aligned:true},
-   {label:'Quedarte con tu grupo',delta:-2,result:'Seguiste disfrutando con tus amigos. La persona continuó sola; quizá perdiste una oportunidad de abrir espacio.',kind:'comodidad',aligned:false}]},
+   {label:'Acercarte e incluirle',delta:-2,result:'Tomaste la iniciativa de acercarte. Quizá una conversación sencilla hizo que esa persona se sintiera bienvenida.',kind:'inclusión',reflects:true},
+   {label:'Quedarte con tu grupo',delta:0,result:'Seguiste disfrutando con tus amigos. La persona continuó sola; quizá perdiste una oportunidad de abrir espacio.',kind:'comodidad',reflects:false}]},
   {title:'Una propuesta de tus amigos',text:'Tus amigos proponen hacer algo que sabes que va en contra de tus convicciones. No hay nadie de la iglesia y probablemente nadie se enterará.',options:[
-   {label:'Mantener tu convicción',delta:-2,result:'Elegiste ser coherente incluso sin público. Tus convicciones también cuentan cuando nadie puede comprobarlo.',kind:'coherencia',aligned:true},
-   {label:'Hacerlo para encajar',delta:-2,result:'Preferiste no quedar por fuera. Puede que nadie más lo sepa, pero tú sí sabes qué decisión tomaste.',kind:'presión',aligned:false}]}
+   {label:'Mantener tu convicción',delta:-2,result:'Elegiste ser coherente incluso sin público. Tus convicciones también cuentan cuando nadie puede comprobarlo.',kind:'coherencia',reflects:true},
+   {label:'Hacerlo para encajar',delta:0,result:'Preferiste no quedar por fuera. Puede que nadie más lo sepa, pero tú sí sabes qué decisión tomaste.',kind:'presión',reflects:false}]}
  ]}
 ];
+
+const dailyReflectionSets=[
+ {
+  verse:'Hebreos 13:16',
+  quote:'Y de hacer bien y de la ayuda mutua no os olvidéis; porque de tales sacrificios se agrada Dios.',
+  patterns:{
+   both:'Hoy elegiste detenerte por alguien y también estar presente para tu amigo. Tus decisiones mostraron que la compasión puede abrirse paso incluso en medio de tus responsabilidades.',
+   first:'Te detuviste a ayudar, pero dejaste el mensaje para después. Hoy hubo un gesto de compasión y también una oportunidad de acompañar a alguien que quedó pendiente.',
+   second:'No pudiste detenerte por la persona de la calle, pero sí hiciste espacio para escuchar a tu amigo. Una decisión no borra la otra: reconoce dónde estuviste presente y dónde puedes crecer.',
+   neither:'Hoy priorizaste continuar con tus asuntos en ambas situaciones. Tus razones pueden haber sido reales, pero vale la pena preguntarte si alguien necesitaba de ti más de lo que imaginaste.'
+  }
+ },
+ {
+  verse:'Proverbios 12:22',
+  quote:'Los labios mentirosos son abominación á Jehová: mas los obradores de verdad su contentamiento.',
+  patterns:{
+   both:'Compartiste lo que sabías con tu compañero y reconociste el mérito de quien hizo el trabajo. Hoy elegiste aportar sin buscar ventaja a costa de otros.',
+   first:'Ayudaste a tu compañero con la actividad, pero no aclaraste a quién correspondía el reconocimiento. Hubo disposición para servir y queda el reto de vivir esa misma honestidad cuando hay algo que ganar.',
+   second:'No pudiste detenerte a explicar la actividad, pero sí aclaraste el mérito de tu compañero. Pusiste un límite a tu tiempo y aun así elegiste la verdad cuando importaba.',
+   neither:'Hoy protegiste tu tiempo y dejaste pasar la oportunidad de aclarar el reconocimiento. Pregúntate si tus decisiones estuvieron guiadas por prioridades legítimas o por la comodidad de no involucrarte.'
+  }
+ },
+ {
+  verse:'Efesios 4:29',
+  quote:'Ninguna palabra torpe salga de vuestra boca, sino la que sea buena para edificación.',
+  patterns:{
+   both:'Te acercaste a ayudar a tu vecino y también pusiste un límite a los comentarios hirientes. Tus acciones hicieron más liviano el día de alguien y evitaron que otra persona fuera dañada.',
+   first:'Ayudaste a tu vecino, pero preferiste no intervenir cuando comenzaron las burlas. Hoy hubo servicio concreto; queda pensar cómo usar también tu voz para cuidar a otros.',
+   second:'Pasaste de largo ante la necesidad de tu vecino, pero no te sumaste a las burlas. Elegiste cuidar tus palabras; también puedes estar atento a las oportunidades de ayudar con acciones.',
+   neither:'Hoy seguiste tu camino y te reíste con el grupo. Tal vez parecían situaciones pequeñas, pero ambas eran oportunidades de mostrar consideración por alguien más.'
+  }
+ },
+ {
+  verse:'Proverbios 15:1',
+  quote:'La blanda respuesta quita la ira: mas la palabra áspera hace subir el furor.',
+  patterns:{
+   both:'Cediste tu puesto y elegiste controlar tu reacción ante una respuesta grosera. En medio del cansancio, practicaste consideración y dominio propio.',
+   first:'Cediste tu puesto, pero respondiste con la misma agresividad. Tuviste un gesto de consideración y también descubriste lo difícil que puede ser mantener la calma cuando te provocan.',
+   second:'Conservaste tu puesto, pero elegiste no devolver la agresividad. Hoy mostraste dominio propio; puedes seguir creciendo en la disposición de considerar las necesidades de otros.',
+   neither:'Hoy preferiste conservar tu comodidad y responder desde el enojo. El cansancio explica parte de lo que sentías, pero también puede ser una oportunidad para revisar cómo reaccionas.'
+  }
+ },
+ {
+  verse:'Efesios 4:32',
+  quote:'Antes sed los unos con los otros benignos, misericordiosos, perdonándoos unos á otros.',
+  patterns:{
+   both:'Dejaste el celular para escuchar y diste el primer paso para disculparte. Hoy cuidaste la relación no solo con atención, sino también con humildad.',
+   first:'Escuchaste a tu familiar, pero dejaste pendiente la disculpa. Estuviste presente para alguien y queda una conversación que también necesita de tu iniciativa.',
+   second:'No pudiste escuchar en ese momento, pero reconociste tu parte y te disculpaste. Diste un paso hacia la reconciliación; recuerda que también es importante ofrecer atención a quienes tienes cerca.',
+   neither:'Hoy pediste que esperaran y también esperaste a que la otra persona se acercara. Tal vez necesitabas espacio, pero vale la pena revisar si estás dejando que la distancia resuelva algo que requiere una conversación.'
+  }
+ },
+ {
+  verse:'Romanos 12:2',
+  quote:'No os conforméis á este siglo; mas reformaos por la renovación de vuestro entendimiento.',
+  patterns:{
+   both:'Te acercaste a incluir a alguien y mantuviste tus convicciones frente a tus amigos. Elegiste actuar con coherencia tanto en el trato con otros como en tus propias decisiones.',
+   first:'Incluiste a alguien que estaba solo, pero cediste a la presión de tus amigos. Tuviste una iniciativa de bienvenida y queda el reto de mantener tus convicciones cuando pertenecer al grupo parece estar en juego.',
+   second:'No te acercaste a la persona que estaba sola, pero sí mantuviste tus convicciones. Fuiste firme ante la presión; también puedes crecer en mirar a quien queda al margen.',
+   neither:'Hoy preferiste quedarte con tu grupo y hacer lo que tus amigos proponían. Pregúntate si tus decisiones reflejaron lo que realmente crees o el deseo de evitar sentirte diferente.'
+  }
+ }
+];
+function buildDailyReflection(){
+ const first=decisionLog[0]?.reflects===true;
+ const second=decisionLog[1]?.reflects===true;
+ const pattern=first?(second?'both':'first'):(second?'second':'neither');
+ const set=dailyReflectionSets[dayIndex];
+ let arrival;
+ if(timeLeft<0){
+  arrival='El tiempo se agotó antes de llegar. Aun así, completaste el recorrido. Llegar tarde no invalida lo que hiciste bien, pero sí te invita a pensar en cómo administras tus prioridades.';
+ }else if(timeLeft<=5){
+  arrival='Llegaste justo a tiempo, con muy poco margen. Tus decisiones y la manera de administrar el tiempo caminaron muy cerca del límite.';
+ }else{
+  arrival='Llegaste con tiempo de sobra. Pudiste completar el recorrido sin que se agotara el reloj; recuerda que llegar temprano no determina por sí solo el valor de tus decisiones.';
+ }
+ const hitsLine=hits>0?' En el camino tuviste '+hits+' golpe'+(hits===1?'':'s')+' que también afectaron tu tiempo.':'';
+ return set.patterns[pattern]+'\\n\\n'+arrival+hitsLine+'\\n\\n'+set.quote+'\\n— '+set.verse;
+}
+
 const sceneFiles=['assets/lunes-ciudad.gif','assets/martes-universidad.gif','assets/miercoles-barrio.gif','assets/jueves-transporte.gif','assets/viernes-casa.gif','assets/sabado-parque.gif'];
 const sceneImages=sceneFiles.map(src=>{const img=new Image();img.onload=()=>{if(!running)draw()};img.src=src;return img});
 const sceneFallbackFiles=['assets/lunes-ciudad.webp','assets/martes-universidad.webp','assets/miercoles-barrio.webp','assets/jueves-transporte.webp','assets/viernes-casa.webp','assets/sabado-parque.webp'];
@@ -93,7 +173,7 @@ function choose(optionIndex){
  }
  timeLeft+=delta;
  if(delta!==0)particles.push({x:W*.63,y:250,text:(delta>0?'+':'')+Math.abs(delta)+' s',life:1.7,color:'#ffe08a'});
- decisionLog.push({day:days[dayIndex].name,title:situation.title,choice:option.label,kind:option.kind,aligned:option.aligned===true,seconds:Math.abs(delta)});decisionIndex++;
+ decisionLog.push({day:days[dayIndex].name,title:situation.title,choice:option.label,kind:option.kind,reflects:option.reflects===true,seconds:Math.abs(delta)});decisionIndex++;
  running=false;updateHud();
  const costLine=delta<0?' La pausa te tomó '+Math.abs(delta)+' segundos.':'';
  overlay('Tu decisión',option.result+costLine+'\n\nSigue adelante. No se trata de jugar perfecto.',[{label:'Continuar el camino',action:()=>{$('overlay').classList.add('hidden');running=true;last=performance.now();requestAnimationFrame(loop)}}]);
@@ -129,20 +209,10 @@ function drawPlayer(){const y=player.y+(player.duck?40:0),h=player.duck?88:128;r
 function draw(){drawBackground();obstacles.forEach(o=>{if(o.type==='crate'){ctx.fillStyle='#a96735';ctx.fillRect(o.x,o.y,o.w,o.h);ctx.strokeStyle='#f3c17e';ctx.lineWidth=5;ctx.strokeRect(o.x+4,o.y+4,o.w-8,o.h-8);ctx.beginPath();ctx.moveTo(o.x+5,o.y+5);ctx.lineTo(o.x+o.w-5,o.y+o.h-5);ctx.moveTo(o.x+o.w-5,o.y+5);ctx.lineTo(o.x+5,o.y+o.h-5);ctx.stroke()}else{ctx.fillStyle='#ed795d';ctx.fillRect(o.x,o.y,o.w,o.h);ctx.fillStyle='#fff0bf';ctx.fillRect(o.x,o.y+18,o.w,13)}});clocks.forEach(c=>{if(c.got)return;let bob=Math.sin(elapsed*4+c.phase)*5;ctx.save();ctx.translate(c.x+c.w/2,c.y+bob+c.h/2);ctx.fillStyle='#ffd166';ctx.beginPath();ctx.arc(0,0,19,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#9a642c';ctx.lineWidth=3;ctx.stroke();ctx.fillStyle='#172033';ctx.font='bold 21px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('⏱',0,1);ctx.restore()});drawPlayer();particles.forEach(p=>{ctx.globalAlpha=Math.max(0,p.life);ctx.fillStyle=p.color;ctx.font='bold 22px system-ui';ctx.fillText(p.text,p.x,p.y);ctx.globalAlpha=1});ctx.fillStyle='#ffffff';ctx.font='bold 18px system-ui';ctx.textAlign='right';ctx.fillText('DESTINO: '+days[dayIndex].scene.toUpperCase(),W-18,34);ctx.textAlign='left'}
 function finishDay(){
  running=false;const late=Math.max(0,-timeLeft),early=Math.max(0,timeLeft);
- let title=late>0?'Llegaste '+late.toFixed(1)+' s tarde':'¡Llegaste a tiempo!';
- let msg=late>0?'El tiempo se agotó antes de llegar. Aun así, completaste el recorrido.':'Llegaste con '+early.toFixed(1)+' segundos de sobra.';
- if(hits>=3)msg+=' Tuviste '+hits+' golpes en el camino; cada tropiezo también te quitó tiempo.';
+ let title=late>0?'Llegaste '+late.toFixed(1)+' s tarde':timeLeft<=5?'¡Llegaste justo a tiempo!':'¡Llegaste con tiempo!';
  dayResults.push({day:days[dayIndex].name,late,early,hits,decisions:decisionLog.slice()});
  const final=dayIndex===days.length-1;
- const d1=decisionLog[0]?.aligned===true,d2=decisionLog[1]?.aligned===true;
- const outcomeIndex=d1?(d2?0:1):(d2?2:3);
- const personalReflection=days[dayIndex].reflectionOutcomes[outcomeIndex];
- const arrivalReflection=late>0
-  ?'Llegaste tarde. El tiempo del recorrido se agotó, pero el resultado no borra lo que elegiste hacer. Piensa qué podrías ajustar para la próxima jornada.'
-  :early>=6
-   ?'Llegaste con tiempo de sobra. Haber llegado temprano no determina por sí solo el valor de tus decisiones; importa también cómo viviste el camino.'
-   :'Llegaste justo a tiempo. Cumpliste el recorrido, y ahora puedes mirar con honestidad las decisiones que tomaste en él.';
- const detail=msg+'\\n\\n'+personalReflection+'\\n\\n'+arrivalReflection+'\\n\\n📖 '+days[dayIndex].verse+(final?'':'\\n\\nMañana tendrás nuevas decisiones.');
+ const detail=buildDailyReflection()+(final?'':'\\n\\nMañana tendrás nuevas decisiones.');
  overlay(title,detail,[{label:final?'Ver reflexión final':'Continuar al siguiente día',action:()=>{if(final){showFinal()}else{dayIndex++;configureDay();overlay('Nuevo día, nuevo camino',days[dayIndex].intro+'\n\nTienes 30 segundos iniciales. ¡Llega a tu destino!',[{label:'Comenzar '+days[dayIndex].name.split(' · ')[0],action:start}])}}}]);
 }
 function showFinal(){
