@@ -195,7 +195,7 @@ let bgOffset=0,bgDirection=1;
 let running=false,elapsed=0,timeLeft=30,hits=0,last=0,spawn=0,clockSpawn=0,obstacles=[],clocks=[],particles=[],branch=null,decisionIndex=0,dayIndex=0,worldDistance=0,targetDistance=9400,daySpeed=330,helped=null,dayResults=[],decisionLog=[],player={x:145,y:ground-128,w:100,h:128,vy:0,onGround:true,duck:false,inv:0};
 function overlay(title,text,buttons){$('ovTitle').textContent=title;$('ovText').textContent=String(text).replace(/\\n/g,'\n');const b=$('overlay').querySelector('.btns');b.innerHTML='';buttons.forEach(o=>{let el=document.createElement('button');el.className='btn '+(o.alt?'alt':'');el.textContent=o.label;el.onclick=o.action;b.append(el)});$('overlay').classList.remove('hidden')}
 function updateHud(){const late=Math.max(0,Math.ceil(-timeLeft));$('time').textContent=timeLeft>=0?'00:'+String(Math.ceil(timeLeft)).padStart(2,'0'):'+'+String(late).padStart(2,'0')+' tarde';$('hits').textContent=hits;$('day').textContent=days[dayIndex].name;let pct=Math.min(100,worldDistance/targetDistance*100);$('progressText').textContent=Math.floor(pct)+'%';$('progressFill').style.width=pct+'%'}
-function configureDay(){elapsed=0;bgOffset=0;timeLeft=30;spawn=0;clockSpawn=5.5;worldDistance=0;daySpeed=330+dayIndex*16;targetDistance=daySpeed*28.5;obstacles=[];clocks=[];particles=[];branch=null;decisionIndex=0;helped=null;decisionLog=[];firstHelpPenalty=null;player.y=ground-128;player.vy=0;player.onGround=true;player.duck=false;player.inv=0;updateHud();draw()}
+function configureDay(){elapsed=0;bgOffset=0;hits=0;timeLeft=30;spawn=0;clockSpawn=5.5;worldDistance=0;daySpeed=330+dayIndex*16;targetDistance=daySpeed*28.5;obstacles=[];clocks=[];particles=[];branch=null;decisionIndex=0;helped=null;decisionLog=[];firstHelpPenalty=null;player.y=ground-128;player.vy=0;player.onGround=true;player.duck=false;player.inv=0;updateHud();draw()}
 function start(){ $('overlay').classList.add('hidden');running=true;last=performance.now();requestAnimationFrame(loop)}
 function reset(){dayIndex=0;hits=0;dayResults=[];configureDay()}
 function jump(){if(running&&player.onGround&&!player.duck){player.vy=-620;player.onGround=false}}
@@ -258,8 +258,41 @@ function finishDay(){
  const detail=buildDailyReflection()+(final?'':'\\n\\nMañana tendrás nuevas decisiones.');
  overlay(title,detail,[{label:final?'Ver reflexión final':'Continuar al siguiente día',action:()=>{if(final){showFinal()}else{dayIndex++;configureDay();overlay('Nuevo día, nuevo camino',days[dayIndex].intro+'\n\nTienes 30 segundos iniciales. ¡Llega a tu destino!',[{label:'Comenzar '+days[dayIndex].name.split(' · ')[0],action:start}])}}}]);
 }
+function buildWeeklySummary(){
+ const allDays=dayResults;
+ const decisions=allDays.flatMap(day=>day.decisions||[]);
+ const totalHits=allDays.reduce((sum,day)=>sum+(day.hits||0),0);
+ const hitSeconds=totalHits*2;
+ const chosenWell=decisions.filter(item=>item.reflects===true);
+ const otherChoices=decisions.filter(item=>item.reflects!==true);
+ const lateDays=allDays.filter(day=>day.late>0).length;
+ const onTimeDays=allDays.filter(day=>day.late===0&&day.early<=5).length;
+ const earlyDays=allDays.filter(day=>day.late===0&&day.early>5).length;
+ const hitDays=allDays.filter(day=>(day.hits||0)>0);
+ const mostHits=hitDays.length?hitDays.reduce((a,b)=>(b.hits||0)>(a.hits||0)?b:a):null;
+ let personal='';
+ if(chosenWell.length>=10){
+  personal='A lo largo de la semana mostraste mucha constancia para actuar con cuidado, integridad y coherencia. No significa que todo haya sido perfecto; significa que, en muchas situaciones, elegiste que tus convicciones se notaran en tus acciones.';
+ }else if(chosenWell.length>=7){
+  personal='Esta semana tuviste varias oportunidades en las que decidiste actuar pensando en los demás y mantener tus convicciones. También hubo momentos para revisar. Lo importante es llevar lo aprendido a situaciones reales, incluso cuando nadie está mirando.';
+ }else if(chosenWell.length>=4){
+  personal='Esta semana hubo decisiones en las que tus acciones reflejaron lo que crees y otras en las que elegiste un camino distinto. No se trata de señalarte, sino de reconocer con honestidad qué quieres fortalecer cuando vuelvas a vivir situaciones parecidas.';
+ }else{
+  personal='Esta semana dejó varias preguntas para pensar. Tal vez hubo razones, cansancio o presión detrás de algunas decisiones; aun así, puedes preguntarte qué quieres cambiar la próxima vez. Tu fe también se construye con esos pasos cotidianos.';
+ }
+ const helpedExamples=chosenWell.slice(0,2).map(item=>item.title.toLowerCase());
+ const pendingExamples=otherChoices.slice(0,2).map(item=>item.title.toLowerCase());
+ if(helpedExamples.length) personal+='\\n\\nSe notó especialmente en: '+helpedExamples.join(' y ')+'.';
+ if(pendingExamples.length) personal+=' Queda como oportunidad para seguir creciendo: '+pendingExamples.join(' y ')+'.';
+ const hitSummary=mostHits
+  ? 'El día con más golpes fue '+mostHits.day.split(' · ')[0].toLowerCase()+' ('+mostHits.hits+').'
+  : 'Terminaste la semana sin recibir golpes.';
+ return 'RESUMEN DE TU SEMANA\\n\\n💥 Golpes recibidos: '+totalHits+'\\n⏱ Tiempo perdido por golpes: '+hitSeconds+' segundos\\n🤝 Decisiones de cuidado y coherencia: '+chosenWell.length+' de '+decisions.length+'\\n🏁 Llegadas: '+lateDays+' tarde · '+onTimeDays+' justo a tiempo · '+earlyDays+' con margen\\n'+hitSummary+'\\n\\nTU REFLEXIÓN PERSONAL\\n\\n'+personal+'\\n\\nSeis días. Doce decisiones. Una pregunta: ¿qué vas a llevar de esta semana a tu vida fuera de la iglesia?';
+}
+
 function showFinal(){
- overlay('¿SE TE QUEDÓ DIOS EN LA IGLESIA?','Seis días. Doce decisiones.\\n\\n¿Tu manera de vivir refleja lo que dices creer?\\n\\nNo se trata de una semana perfecta, sino de una fe que también se note fuera de la iglesia.',[
+ const summary=buildWeeklySummary();
+ overlay('¿SE TE QUEDÓ DIOS EN LA IGLESIA?',summary,[
  {label:'Volver a jugar',action:()=>{reset();overlay('La semana comienza',days[0].intro+'\n\nTienes 30 segundos iniciales. ¡Llega a tu destino!',[{label:'Comenzar lunes',action:start}])}}
  ]);
 }
