@@ -10,7 +10,7 @@
 <script>
 (()=>{
 const canvas=document.getElementById('game'),ctx=canvas.getContext('2d');const W=960,H=480,ground=390;
-const sheet=new Image();sheet.src='assets/personaje-spritesheet.png';
+const characterGif=new Image();characterGif.src='assets/personaje.gif';
 let running=false,elapsed=0,timeLeft=30,hits=0,frame=0,last=0,spawn=0,obstacles=[],particles=[],branch=null,choiceMade=false,player={x:145,y:ground-128,w:100,h:128,vy:0,onGround:true,duck:false,inv:0};
 const $=id=>document.getElementById(id);const dayNames=['LUNES · CAMINO AL TRABAJO','MARTES · EN LA UNIVERSIDAD','MIÉRCOLES · EN EL BARRIO','JUEVES · EN EL TRANSPORTE','VIERNES · EN CASA','SÁBADO · CON TUS AMIGOS'];
 function overlay(title,text,buttons){$('ovTitle').textContent=title;$('ovText').textContent=text;const b=$('overlay').querySelector('.btns');b.innerHTML='';buttons.forEach(o=>{let el=document.createElement('button');el.className='btn '+(o.alt?'alt':'');el.textContent=o.label;el.onclick=o.action;b.append(el)});$('overlay').classList.remove('hidden')}
@@ -31,7 +31,21 @@ ctx.fillStyle='#596575';ctx.fillRect(0,ground,W,H-ground);ctx.fillStyle='#e9d8a4
 // sidewalk
 ctx.fillStyle='#d7c4a0';ctx.fillRect(0,ground-10,W,10);
 }
-function drawPlayer(){const sw=160,sh=190;let y=player.y+(player.duck?40:0),h=player.duck?88:128;if(sheet.complete&&sheet.naturalWidth){let sx=(Math.floor(frame)%8)*sw;ctx.save();ctx.imageSmoothingEnabled=true;if(player.inv>0&&Math.floor(elapsed*14)%2===0)ctx.globalAlpha=.4;ctx.drawImage(sheet,sx,0,sw,sh,player.x,y,player.w,h);ctx.restore()}else{ctx.fillStyle='#202536';ctx.fillRect(player.x+25,y+20,50,100);ctx.fillStyle='#eac18a';ctx.fillRect(player.x+38,y,35,30)}}
+function drawPlayer(){
+  const y=player.y+(player.duck?40:0);
+  const h=player.duck?88:128;
+  if(characterGif.complete&&characterGif.naturalWidth){
+    ctx.save();
+    ctx.imageSmoothingEnabled=true;
+    if(player.inv>0&&Math.floor(elapsed*14)%2===0)ctx.globalAlpha=.4;
+    // El GIF ya contiene la animación completa: no se recortan sprites ni se mezclan cuadros.
+    ctx.drawImage(characterGif,player.x,y,player.w,h);
+    ctx.restore();
+  }else{
+    ctx.fillStyle='#202536';ctx.fillRect(player.x+25,y+20,50,100);
+    ctx.fillStyle='#eac18a';ctx.fillRect(player.x+38,y,35,30);
+  }
+}
 function draw(){drawBackground(0);obstacles.forEach(o=>{if(o.type==='crate'){ctx.fillStyle='#a96735';ctx.fillRect(o.x,o.y,o.w,o.h);ctx.strokeStyle='#f3c17e';ctx.lineWidth=5;ctx.strokeRect(o.x+4,o.y+4,o.w-8,o.h-8);ctx.beginPath();ctx.moveTo(o.x+5,o.y+5);ctx.lineTo(o.x+o.w-5,o.y+o.h-5);ctx.moveTo(o.x+o.w-5,o.y+5);ctx.lineTo(o.x+5,o.y+o.h-5);ctx.stroke()}else{ctx.fillStyle='#ed795d';ctx.fillRect(o.x,o.y,o.w,o.h);ctx.fillStyle='#fff0bf';ctx.fillRect(o.x,o.y+18,o.w,13)}});drawPlayer();particles.forEach(p=>{ctx.globalAlpha=Math.max(0,p.life);ctx.fillStyle=p.color;ctx.font='bold 22px system-ui';ctx.fillText(p.text,p.x,p.y);ctx.globalAlpha=1});if(branch){ctx.fillStyle='#132238eF';ctx.fillRect(360,70,540,245);ctx.strokeStyle='#ffd166';ctx.lineWidth=5;ctx.strokeRect(360,70,540,245);ctx.fillStyle='white';ctx.textAlign='center';ctx.font='bold 28px system-ui';ctx.fillText('ALGUIEN NECESITA AYUDA',630,120);ctx.font='20px system-ui';ctx.fillText('Se le cayeron todas sus cosas.',630,160);ctx.fillText('¿Te detienes o sigues hacia el trabajo?',630,192);ctx.fillStyle='#ffe08a';ctx.fillText('← AYUDAR  ·  −10 SEGUNDOS',510,255);ctx.fillStyle='#8ce2f0';ctx.fillText('SEGUIR DERECHO →',760,255);ctx.textAlign='left'} }
 function loop(now){if(!running)return;let dt=Math.min((now-last)/1000,.04);last=now;timeLeft-=dt;frame+=dt*11;player.inv=Math.max(0,player.inv-dt);if(!branch){player.vy+=1500*dt;player.y+=player.vy*dt;if(player.y>=ground-128){player.y=ground-128;player.vy=0;player.onGround=true}spawn+=dt;if(spawn>1.35){spawn=0;if(Math.random()<.82)spawnObstacle()}}
 obstacles.forEach(o=>{o.x-=330*dt;const px=player.x+24, pw=player.w-44;const py=player.y+(player.duck?40:0), ph=player.duck?88:128;const horizontal=px+pw>o.x+5&&px<o.x+o.w-5;const vertical=py+ph>o.y+5&&py<o.y+o.h-5;if(!o.hit&&horizontal&&vertical){o.hit=true;hits++;timeLeft=Math.max(0,timeLeft-(o.type==='crate'?2:2));player.inv=.7;particles.push({x:player.x,y:player.y-10,text:'¡−2 s!',life:1,color:'#ffb4a2'})}});obstacles=obstacles.filter(o=>o.x>-100);particles.forEach(p=>{p.y-=25*dt;p.life-=dt});particles=particles.filter(p=>p.life>0);
@@ -39,6 +53,6 @@ if(!branch&&elapsed>6.8&&!choiceMade){branch=true;running=false;overlay('Una per
 updateHud();draw();if(timeLeft<=0){running=false;overlay('Se acabó el tiempo','El reloj llegó a cero. ¿Llegaste a tu destino? Lo importante no es solo cuánto tardaste, sino qué hiciste durante el camino.',[{label:'Volver a intentar',action:()=>{reset();start()}}]);return}requestAnimationFrame(loop)}
 $('start').onclick=()=>{reset();start()};$('jump').onpointerdown=jump;$('duck').onpointerdown=()=>duck(true);$('duck').onpointerup=()=>duck(false);$('duck').onpointerleave=()=>duck(false);window.addEventListener('keydown',e=>{if(e.code==='Space'||e.code==='ArrowUp'){e.preventDefault();jump()}if(e.code==='ArrowDown'){duck(true)}if(e.code==='ArrowLeft'&&branch)choose(true);if(e.code==='ArrowRight'&&branch)choose(false)});window.addEventListener('keyup',e=>{if(e.code==='ArrowDown')duck(false)});canvas.addEventListener('pointerdown',e=>{if(!running)return;let r=canvas.getBoundingClientRect(),x=(e.clientX-r.left)/r.width;if(branch)choose(x<.5);else if(x<.5)jump();else duck(true)});canvas.addEventListener('pointerup',()=>duck(false));
 // initial render
-if(sheet.complete)draw();else sheet.onload=draw;
+if(characterGif.complete)draw();else characterGif.onload=draw;
 })();
 </script></body></html>
