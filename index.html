@@ -66,10 +66,11 @@ const days=[
 const sceneFiles=['assets/lunes-ciudad.gif','assets/martes-universidad.gif','assets/miercoles-barrio.gif','assets/jueves-transporte.gif','assets/viernes-casa.gif','assets/sabado-parque.gif'];
 const sceneImages=sceneFiles.map(src=>{const img=new Image();img.src=src;return img});
 let firstHelpPenalty=null;
+let bgOffset=0,bgDirection=1;
 let running=false,elapsed=0,timeLeft=30,hits=0,last=0,spawn=0,clockSpawn=0,obstacles=[],clocks=[],particles=[],branch=null,decisionIndex=0,dayIndex=0,worldDistance=0,targetDistance=9400,daySpeed=330,helped=null,dayResults=[],decisionLog=[],player={x:145,y:ground-128,w:100,h:128,vy:0,onGround:true,duck:false,inv:0};
 function overlay(title,text,buttons){$('ovTitle').textContent=title;$('ovText').textContent=String(text).replace(/\\n/g,'\n');const b=$('overlay').querySelector('.btns');b.innerHTML='';buttons.forEach(o=>{let el=document.createElement('button');el.className='btn '+(o.alt?'alt':'');el.textContent=o.label;el.onclick=o.action;b.append(el)});$('overlay').classList.remove('hidden')}
 function updateHud(){const late=Math.max(0,Math.ceil(-timeLeft));$('time').textContent=timeLeft>=0?'00:'+String(Math.ceil(timeLeft)).padStart(2,'0'):'+'+String(late).padStart(2,'0')+' tarde';$('hits').textContent=hits;$('day').textContent=days[dayIndex].name;let pct=Math.min(100,worldDistance/targetDistance*100);$('progressText').textContent=Math.floor(pct)+'%';$('progressFill').style.width=pct+'%'}
-function configureDay(){elapsed=0;timeLeft=30;spawn=0;clockSpawn=5.5;worldDistance=0;daySpeed=330+dayIndex*16;targetDistance=daySpeed*28.5;obstacles=[];clocks=[];particles=[];branch=null;decisionIndex=0;helped=null;decisionLog=[];firstHelpPenalty=null;player.y=ground-128;player.vy=0;player.onGround=true;player.duck=false;player.inv=0;updateHud();draw()}
+function configureDay(){elapsed=0;bgOffset=0;bgDirection=1;timeLeft=30;spawn=0;clockSpawn=5.5;worldDistance=0;daySpeed=330+dayIndex*16;targetDistance=daySpeed*28.5;obstacles=[];clocks=[];particles=[];branch=null;decisionIndex=0;helped=null;decisionLog=[];firstHelpPenalty=null;player.y=ground-128;player.vy=0;player.onGround=true;player.duck=false;player.inv=0;updateHud();draw()}
 function start(){ $('overlay').classList.add('hidden');running=true;last=performance.now();requestAnimationFrame(loop)}
 function reset(){dayIndex=0;hits=0;dayResults=[];configureDay()}
 function jump(){if(running&&player.onGround&&!player.duck){player.vy=-760;player.onGround=false}}
@@ -101,7 +102,9 @@ function drawBackground(){
  const img=sceneImages[dayIndex];
  ctx.imageSmoothingEnabled=false;
  if(img && img.complete && img.naturalWidth){
-   ctx.drawImage(img,0,0,W,H);
+   // Fondo con desplazamiento lateral suave: el escenario avanza mientras el jugador recorre el día.
+   const bgWidth=W*1.18;
+   ctx.drawImage(img,-bgOffset,0,bgWidth,H);
  }else{
    const sky=ctx.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#75cde8');sky.addColorStop(1,'#d6f0d5');ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
    ctx.fillStyle='#596575';ctx.fillRect(0,ground,W,H-ground);ctx.fillStyle='#e9d8a4';ctx.fillRect(0,ground,W,8);
@@ -126,7 +129,7 @@ function showFinal(){
  {label:'Volver a jugar',action:()=>{reset();overlay('La semana comienza',days[0].intro+'\n\nTienes 30 segundos iniciales. ¡Llega a tu destino!',[{label:'Comenzar lunes',action:start}])}}
  ]);
 }
-function loop(now){if(!running)return;let dt=Math.min((now-last)/1000,.04);last=now;elapsed+=dt;timeLeft-=dt;worldDistance+=daySpeed*dt;player.inv=Math.max(0,player.inv-dt);if(!branch){player.vy+=1500*dt;player.y+=player.vy*dt;if(player.y>=ground-128){player.y=ground-128;player.vy=0;player.onGround=true}spawn+=dt;let interval=Math.max(.78,1.35-dayIndex*.07);if(spawn>interval){spawn=0;if(Math.random()<Math.min(.94,.82+dayIndex*.025))spawnObstacle()}clockSpawn+=dt;if(clockSpawn>8.5+Math.random()*2){clockSpawn=0;if(clocks.filter(c=>!c.got).length<2)spawnClock()}}
+function loop(now){if(!running)return;let dt=Math.min((now-last)/1000,.04);last=now;elapsed+=dt;timeLeft-=dt;worldDistance+=daySpeed*dt;const bgMax=W*.18;bgOffset+=bgDirection*daySpeed*.075*dt;if(bgOffset>=bgMax){bgOffset=bgMax;bgDirection=-1}else if(bgOffset<=0){bgOffset=0;bgDirection=1;}player.inv=Math.max(0,player.inv-dt);if(!branch){player.vy+=1500*dt;player.y+=player.vy*dt;if(player.y>=ground-128){player.y=ground-128;player.vy=0;player.onGround=true}spawn+=dt;let interval=Math.max(.78,1.35-dayIndex*.07);if(spawn>interval){spawn=0;if(Math.random()<Math.min(.94,.82+dayIndex*.025))spawnObstacle()}clockSpawn+=dt;if(clockSpawn>8.5+Math.random()*2){clockSpawn=0;if(clocks.filter(c=>!c.got).length<2)spawnClock()}}
 obstacles.forEach(o=>{o.x-=daySpeed*dt;const px=player.x+24,pw=player.w-44,py=player.y+(player.duck?40:0),ph=player.duck?88:128;const horizontal=px+pw>o.x+5&&px<o.x+o.w-5,vertical=py+ph>o.y+5&&py<o.y+o.h-5;if(!o.hit&&horizontal&&vertical){o.hit=true;hits++;timeLeft-=2;player.inv=.7;particles.push({x:player.x,y:player.y-10,text:'¡−2 s!',life:1,color:'#ffb4a2'})}});obstacles=obstacles.filter(o=>o.x>-100);
 clocks.forEach(c=>{c.x-=daySpeed*dt;let cy=c.y+Math.sin(elapsed*4+c.phase)*5;const px=player.x+15,pw=player.w-25,py=player.y+(player.duck?40:0),ph=player.duck?88:128;if(!c.got&&px+pw>c.x&&px<c.x+c.w&&py+ph>cy&&py<cy+c.h){c.got=true;timeLeft+=4;particles.push({x:c.x,y:cy-8,text:'+4 s',life:1.2,color:'#ffe08a'})}});clocks=clocks.filter(c=>c.x>-80&&!c.got);particles.forEach(p=>{p.y-=25*dt;p.life-=dt});particles=particles.filter(p=>p.life>0);
 if(!branch&&decisionIndex<2&&elapsed>(decisionIndex===0?6.8:17.5)){branch=true;running=false;player.duck=false;const situation=days[dayIndex].situations[decisionIndex];overlay(situation.title,situation.text,[{label:situation.options[0].label,action:()=>choose(0)},{label:situation.options[1].label,alt:true,action:()=>choose(1)}]);draw();return}
