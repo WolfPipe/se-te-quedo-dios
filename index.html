@@ -126,19 +126,62 @@ const dailyReflectionSets=[
   }
  }
 ];
+
+const arrivalReflections=[
+ {
+  lateBoth:'Aunque el reloj se agotó, elegiste detenerte y escuchar. Esos gestos tuvieron valor. El desafío para mañana será encontrar maneras de estar presente sin descuidar tus responsabilidades.',
+  lateMixed:'El reloj se agotó y tus decisiones fueron distintas: hubo un momento en que estuviste presente y otro que dejaste pasar. Puedes aprender de ambos sin quedarte solo con el resultado de la llegada.',
+  lateNeither:'Llegaste tarde y hoy dejaste pasar las dos oportunidades de acompañar. No es una condena: puede ser una invitación a preguntarte qué lugar quieres dar a los demás en medio de tus ocupaciones.',
+  onTime:'Llegaste con el tiempo justo. Hoy viste que detenerte por alguien y atender tus responsabilidades pueden exigir decisiones conscientes y buen equilibrio.',
+  early:'Llegaste con tiempo de sobra. Además del resultado del reloj, piensa en cómo usaste las oportunidades de ayudar y escuchar que aparecieron en tu camino.'
+ },
+ {
+  lateBoth:'El tiempo se agotó, pero elegiste ayudar a tu compañero y reconocer la verdad sobre el trabajo. Llegar tarde no borra tu integridad ni tu disposición; el reto es cuidar también tus responsabilidades académicas.',
+  lateMixed:'Llegaste tarde y tus decisiones mostraron dos respuestas distintas ante la universidad: una oportunidad de apoyar y otra de actuar con integridad. Piensa cómo llevar ambas a la práctica.',
+  lateNeither:'El reloj se agotó y hoy priorizaste tus pendientes sin detenerte a ayudar ni aclarar el reconocimiento. Puedes revisar si tus límites fueron necesarios y si hubo algo que debiste decir.',
+  onTime:'Llegaste con el tiempo justo. En la universidad, administrar tus entregas también implica decidir cuándo ayudar y mantener la honestidad aunque nadie te lo exija.',
+  early:'Llegaste con tiempo de sobra. Que ese margen también te recuerde que puedes avanzar en tus responsabilidades sin dejar de compartir lo que sabes y reconocer el mérito de otros.'
+ },
+ {
+  lateBoth:'Aunque llegaste tarde, ayudaste a tu vecino y no participaste en las burlas. Tu tiempo tuvo un costo, pero tus decisiones cuidaron a dos personas de maneras distintas. El reto es buscar ese equilibrio también en días ocupados.',
+  lateMixed:'El reloj se agotó y en el barrio respondiste de dos maneras distintas: con ayuda en una situación y con una decisión diferente en la otra. Quédate con lo aprendido y piensa qué harías de nuevo.',
+  lateNeither:'Llegaste tarde y hoy pasaste de largo ante la necesidad de tu vecino y te sumaste a las burlas. Puedes reconocerlo sin justificarlo: mañana tendrás nuevas oportunidades para actuar de otra manera.',
+  onTime:'Llegaste con el tiempo justo. En el camino hubo oportunidades de ayudar y de cuidar con tus palabras; ambas formas de consideración también hacen parte de la vida diaria.',
+  early:'Llegaste con tiempo de sobra. Piensa cómo puedes aprovechar ese margen para estar atento a quienes te rodean y no convertirte en parte de conversaciones que lastiman.'
+ },
+ {
+  lateBoth:'El reloj se agotó, pero cediste tu puesto y elegiste responder con dominio propio. En un trayecto pesado, tus decisiones cuidaron a otros y evitaron aumentar el conflicto. Eso tiene valor.',
+  lateMixed:'Llegaste tarde y el cansancio puso a prueba dos aspectos distintos: la consideración por alguien más y tu manera de reaccionar. Reconoce lo que hiciste bien y lo que puedes trabajar.',
+  lateNeither:'El tiempo se agotó y hoy elegiste conservar tu comodidad y responder desde el enojo. El cansancio puede explicar cómo te sentías, pero aún puedes decidir qué hacer con esa emoción.',
+  onTime:'Llegaste con el tiempo justo. En un transporte lleno y un día pesado, también importa cómo compartes el espacio y cómo respondes cuando alguien te trata mal.',
+  early:'Llegaste con tiempo de sobra. Que la tranquilidad del trayecto también se refleje en tu trato: considera a quien necesita el puesto y elige tus palabras incluso cuando te provoquen.'
+ },
+ {
+  lateBoth:'Aunque llegaste tarde, dejaste el celular para escuchar y diste el primer paso para disculparte. Elegiste cuidar a tu familia con atención y humildad. El reloj no le quita valor a esos gestos; busca también cómo equilibrar tus pendientes.',
+  lateMixed:'El tiempo se agotó y en casa hubo una decisión de presencia y otra que quedó pendiente. Las relaciones se cuidan con pequeños pasos; piensa cuál conversación puedes retomar.',
+  lateNeither:'Llegaste tarde y hoy aplazaste la conversación y la disculpa. No tienes que resolverlo todo de inmediato, pero sí puedes decidir cuándo dejar de posponer lo importante.',
+  onTime:'Llegaste con el tiempo justo. En casa, estar presente también requiere intención: escuchar de verdad y reconocer la parte que te corresponde cuando hay un conflicto.',
+  early:'Llegaste con tiempo de sobra. No dejes que las prisas sean la única razón para escuchar o pedir perdón; las personas cercanas merecen atención también cuando el día está tranquilo.'
+ },
+ {
+  lateBoth:'Aunque el reloj se agotó, incluiste a alguien que estaba solo y mantuviste tus convicciones frente a tus amigos. Elegiste coherencia en dos momentos distintos. Llegar tarde no le quita valor a esas decisiones.',
+  lateMixed:'Llegaste tarde y el sábado te presentó dos pruebas diferentes: abrir espacio a alguien y mantener tus convicciones ante tus amigos. Mira qué decisión quieres fortalecer la próxima vez.',
+  lateNeither:'El reloj se agotó y hoy preferiste quedarte en tu grupo y seguir la propuesta de tus amigos. Puedes reconocer la presión que sentiste y pensar qué harías si vuelves a estar en esa situación.',
+  onTime:'Llegaste con el tiempo justo. En un día de amigos y descanso, tus decisiones también muestran si haces espacio para otros y si tus convicciones te acompañan fuera de la iglesia.',
+  early:'Llegaste con tiempo de sobra. Recuerda que la coherencia no depende de que alguien te esté mirando: también se expresa en cómo recibes a otros y en las decisiones que tomas con tus amigos.'
+ }
+];
 function buildDailyReflection(){
  const first=decisionLog[0]?.reflects===true;
  const second=decisionLog[1]?.reflects===true;
  const pattern=first?(second?'both':'first'):(second?'second':'neither');
  const set=dailyReflectionSets[dayIndex];
- let arrival;
- if(timeLeft<0){
-  arrival='El tiempo se agotó antes de llegar. Aun así, completaste el recorrido. Llegar tarde no invalida lo que hiciste bien, pero sí te invita a pensar en cómo administras tus prioridades.';
- }else if(timeLeft<=5){
-  arrival='Llegaste justo a tiempo, con muy poco margen. Tus decisiones y la manera de administrar el tiempo caminaron muy cerca del límite.';
- }else{
-  arrival='Llegaste con tiempo de sobra. Pudiste completar el recorrido sin que se agotara el reloj; recuerda que llegar temprano no determina por sí solo el valor de tus decisiones.';
- }
+ const arrivalSet=arrivalReflections[dayIndex];
+ const arrival= timeLeft<0
+  ? (pattern==='both'?arrivalSet.lateBoth:pattern==='neither'?arrivalSet.lateNeither:arrivalSet.lateMixed)
+  : timeLeft<=5
+   ? arrivalSet.onTime
+   : arrivalSet.early;
  const hitsLine=hits>0?' En el camino tuviste '+hits+' golpe'+(hits===1?'':'s')+' que también afectaron tu tiempo.':'';
  return set.patterns[pattern]+'\\n\\n'+arrival+hitsLine+'\\n\\n'+set.quote+'\\n— '+set.verse;
 }
