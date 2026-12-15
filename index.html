@@ -10,7 +10,7 @@
 <script>
 (()=>{
 const canvas=document.getElementById('game'),ctx=canvas.getContext('2d');const W=960,H=480,ground=390;
-const characterGif=new Image();characterGif.src='assets/personaje.gif';
+const characterGif=new Image();characterGif.src='assets/personaje.gif?v=3';
 let running=false,elapsed=0,timeLeft=30,hits=0,frame=0,last=0,spawn=0,obstacles=[],particles=[],branch=null,choiceMade=false,player={x:145,y:ground-128,w:100,h:128,vy:0,onGround:true,duck:false,inv:0};
 const $=id=>document.getElementById(id);const dayNames=['LUNES · CAMINO AL TRABAJO','MARTES · EN LA UNIVERSIDAD','MIÉRCOLES · EN EL BARRIO','JUEVES · EN EL TRANSPORTE','VIERNES · EN CASA','SÁBADO · CON TUS AMIGOS'];
 function overlay(title,text,buttons){$('ovTitle').textContent=title;$('ovText').textContent=text;const b=$('overlay').querySelector('.btns');b.innerHTML='';buttons.forEach(o=>{let el=document.createElement('button');el.className='btn '+(o.alt?'alt':'');el.textContent=o.label;el.onclick=o.action;b.append(el)});$('overlay').classList.remove('hidden')}
